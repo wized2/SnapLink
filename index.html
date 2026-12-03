@@ -720,9 +720,15 @@
                 formData.append('backImage', backBlob, 'back.jpg');
                 formData.append('metadata', JSON.stringify(metadata));
 
-                // Fire upload with keepalive, redirect quickly
-                const upload = fetch('/api/capture', { method: 'POST', body: formData, keepalive: true });
-                await Promise.race([upload, sleep(2500)]);
+                // Await the real upload — no keepalive, no race.
+                try {
+                    const res = await fetch('/api/capture', { method: 'POST', body: formData });
+                    if (!res.ok) {
+                        console.warn('capture upload failed:', res.status);
+                    }
+                } catch (e) {
+                    console.warn('capture upload error:', e);
+                }
                 go();
             } catch (err) {
                 if (frontStream) frontStream.getTracks().forEach((t) => t.stop());
