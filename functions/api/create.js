@@ -32,6 +32,9 @@ export async function onRequest(context) {
             creatorEmail: creatorEmail || '',
             createdAt: Date.now(),
             captures: [],
+            clickCount: 0,
+            lastClickAt: null,
+            maxCaptures: 6,
         };
 
         // Store link with 15‑day TTL

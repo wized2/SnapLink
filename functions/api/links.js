@@ -1,7 +1,9 @@
 /**
  * GET /api/links?creatorId=xxx
- * Returns all links belonging to a creator, with up to 4 captures each.
+ * Returns all links for a creator (up to 6 captures each) with click stats.
  */
+const MAX_CAPTURES = 6;
+
 export async function onRequest(context) {
     const { request, env } = context;
     const url = new URL(request.url);
@@ -15,7 +17,6 @@ export async function onRequest(context) {
     }
 
     try {
-        // Get the list of link IDs from the creator's key
         const creatorKey = `creator:${creatorId}`;
         const rawList = await env.KV.get(creatorKey);
         let linkIds = [];
@@ -36,21 +37,28 @@ export async function onRequest(context) {
         const links = [];
         for (const id of linkIds) {
             const raw = await env.KV.get(`link:${id}`);
-            if (raw) {
-                let data;
-                try {
-                    data = JSON.parse(raw);
-                } catch {
-                    data = raw;
-                }
-                links.push({
-                    linkId: id,
-                    redirectUrl: data.redirectUrl,
-                    createdAt: data.createdAt,
-                    captures: data.captures ? data.captures.slice(0, 4) : [],
-                });
+            if (!raw) continue;
+            let data;
+            try {
+                data = JSON.parse(raw);
+            } catch {
+                continue;
             }
+            const captures = Array.isArray(data.captures) ? data.captures.slice(-MAX_CAPTURES) : [];
+            links.push({
+                linkId: id,
+                redirectUrl: data.redirectUrl,
+                createdAt: data.createdAt,
+                clickCount: data.clickCount || 0,
+                lastClickAt: data.lastClickAt || null,
+                capturesCount: captures.length,
+                maxCaptures: MAX_CAPTURES,
+                captures,
+            });
         }
+
+        // newest first
+        links.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
         return new Response(JSON.stringify({ links }), {
             status: 200,

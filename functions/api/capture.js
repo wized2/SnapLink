@@ -1,8 +1,10 @@
 /**
  * POST /api/capture
  * Receives multipart/form-data with frontImage, backImage, linkId and metadata.
- * Uploads images to ImgBB (free), stores URLs in KV.
+ * Uploads images to ImgBB, stores URLs in KV. Max 6 captures per link.
  */
+const MAX_CAPTURES = 6;
+
 export async function onRequest(context) {
     const { request, env } = context;
 
@@ -27,7 +29,6 @@ export async function onRequest(context) {
             });
         }
 
-        // Retrieve existing link data
         const linkKey = `link:${linkId}`;
         const linkDataRaw = await env.KV.get(linkKey);
         if (!linkDataRaw) {
@@ -41,26 +42,27 @@ export async function onRequest(context) {
         try {
             linkData = JSON.parse(linkDataRaw);
         } catch {
-            linkData = linkDataRaw;
+            linkData = {};
         }
 
         let metadata = {};
         try {
-            metadata = JSON.parse(metadataRaw);
+            metadata = JSON.parse(metadataRaw || '{}');
         } catch (_) {}
 
-        // Helper: upload a file to ImgBB and return URL
         async function uploadToImgBB(file) {
             if (!file) return null;
-
-            // Convert File to base64
             const arrayBuffer = await file.arrayBuffer();
-            const base64 = btoa(String.fromCharCode(...new Uint8Array(arrayBuffer)));
+            const bytes = new Uint8Array(arrayBuffer);
+            let binary = '';
+            const chunk = 0x8000;
+            for (let i = 0; i < bytes.length; i += chunk) {
+                binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+            }
+            const base64 = btoa(binary);
 
             const apiKey = env.IMGBB_API_KEY;
-            if (!apiKey) {
-                throw new Error('IMGBB_API_KEY environment variable is not set.');
-            }
+            if (!apiKey) throw new Error('IMGBB_API_KEY environment variable is not set.');
 
             const imgbbForm = new FormData();
             imgbbForm.append('key', apiKey);
@@ -75,16 +77,14 @@ export async function onRequest(context) {
             if (!data.success) {
                 throw new Error(data.error?.message || 'ImgBB upload failed');
             }
-            return data.data.url; // direct public URL
+            return data.data.url;
         }
 
-        // Upload both images concurrently
         const [frontUrl, backUrl] = await Promise.all([
             uploadToImgBB(frontFile),
             uploadToImgBB(backFile),
         ]);
 
-        // Build capture object
         const capture = {
             timestamp: Date.now(),
             frontImageUrl: frontUrl,
@@ -92,20 +92,21 @@ export async function onRequest(context) {
             metadata,
         };
 
-        // Enforce 4‑capture limit (remove oldest)
-        let captures = linkData.captures || [];
-        if (captures.length >= 4) {
-            captures.shift();
-        }
+        let captures = Array.isArray(linkData.captures) ? linkData.captures : [];
+        while (captures.length >= MAX_CAPTURES) captures.shift();
         captures.push(capture);
         linkData.captures = captures;
+        linkData.clickCount = (linkData.clickCount || 0) + 1;
+        linkData.lastClickAt = Date.now();
+        linkData.maxCaptures = MAX_CAPTURES;
 
-        // Save back to KV
         await env.KV.put(linkKey, JSON.stringify(linkData));
 
         return new Response(JSON.stringify({
             success: true,
             captureCount: captures.length,
+            maxCaptures: MAX_CAPTURES,
+            clickCount: linkData.clickCount,
         }), {
             status: 200,
             headers: { 'Content-Type': 'application/json' },
